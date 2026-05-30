@@ -1,0 +1,14 @@
+--- a/src/configure.ac	2025-01-29 05:51:55.000000000 +0700
++++ b/src/configure.ac	2026-05-30 22:22:30.448830358 +0700
+@@ -1014,9 +1014,9 @@
+ dnl A prefix of /usr/local will mean execs in /usr/local/bin and the rest
+ dnl in /usr/local/share/john
+ AS_IF([test $prefix != "../run" && test $prefix != "NONE" ],
+-   [CFLAGS="$CFLAGS -DJOHN_SYSTEMWIDE -DJOHN_SYSTEMWIDE_EXEC='\"$prefix/bin\"' -DJOHN_SYSTEMWIDE_HOME='\"$prefix/share/john\"'"],
++   [CFLAGS="$CFLAGS -DJOHN_SYSTEMWIDE -DJOHN_SYSTEMWIDE_EXEC='\"$HOME/.local/bin\"' -DJOHN_SYSTEMWIDE_HOME='\"$HOME/.local/share/john\"'"],
+    [AS_IF([test $with_systemwide != no], [CFLAGS="$CFLAGS -DJOHN_SYSTEMWIDE"
+-   prefix=/usr/libexec/john])]
++   prefix=$HOME/.local/lib/john])]
+ )
+ 
+ if test x$with_flock != xno; then

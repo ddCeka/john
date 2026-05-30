@@ -1,0 +1,19 @@
+--- a/run/ssh2john.py	2025-01-29 05:51:55.000000000 +0700
++++ b/run/ssh2john.py	2026-05-30 22:14:08.838830550 +0700
+@@ -29,6 +29,7 @@
+ # 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA.
+ 
+ import base64
++import codecs
+ import binascii
+ from struct import unpack
+ import sys
+@@ -115,7 +116,7 @@
+         # if we trudged to the end of the file, just try to cope.
+         try:
+             data = ''.join(lines[start:end]).encode()
+-            data = base64.b64decode(data)
++            data = codecs.decode(data, 'base64_codec')
+         except base64.binascii.Error:
+             e = sys.exc_info()[1]
+             raise Exception('base64 decoding error: ' + str(e))
